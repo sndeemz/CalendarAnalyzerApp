@@ -36,13 +36,13 @@ namespace CalendarAnalyzer.MVVM.ViewModels
             // Set default date range
 
 
-            //EndDate = DateTime.Today;
-            EndDate = new DateTime(2025, 10, 8);
-            //StartDate = DateTime.Today.AddMonths(-1);
-            StartDate = new DateTime(2025, 10, 6);
+            EndDate = DateTime.Today;
+            //EndDate = new DateTime(2025, 10, 8);
+            StartDate = DateTime.Today.AddDays(-7);
+            //StartDate = new DateTime(2025, 10, 6);
             MaxDuration = 1000;
 
-            EmailAddress = "dmorgun@amazon.lu";
+            //EmailAddress = "dmorgun@amazon.lu";
             DisplayName = "Calendar Analyzer";
         }
 

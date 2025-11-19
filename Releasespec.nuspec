@@ -13,6 +13,6 @@
     <copyright>Amazon.inc</copyright>
   </metadata>
   <files>
-	<file src="bin\Release\net8.0-windows\**" target="lib\net8.0-windows"/>
+	<file src="bin\Release\net8.0-windows\**" target="lib\net8.0-windows7.0"/>
   </files>
 </package>

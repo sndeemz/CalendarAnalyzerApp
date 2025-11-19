@@ -8,14 +8,11 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <license type="expression">MIT</license>
     <!-- <icon>icon.png</icon> -->
-    <projectUrl>http://project_url_here_or_delete_this_line/</projectUrl>
-    <description>This app will help you analye your calender items and provide you with visualization capabilities</description>
-    <releaseNotes>This app will help you analye your calender items and provide you with visualization capabilities</releaseNotes>
+    <description>This app analyzes your calendar items and provides visualization.</description>
+    <releaseNotes>Initial release.</releaseNotes>
     <copyright>Amazon.inc</copyright>
-    <tags>Tag1 Tag2</tags>
   </metadata>
-  
   <files>
-	<file src="bin\Release\net8.0-windows\**" target="lib\net45"/>
+	<file src="bin\Release\net8.0-windows\**" target="lib\net8.0-windows"/>
   </files>
 </package>

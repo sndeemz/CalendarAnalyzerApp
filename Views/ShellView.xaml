@@ -1,0 +1,237 @@
+<Window x:Class="CalendarAnalyzer.MVVM.Views.ShellView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:cal="http://www.caliburnproject.org"
+        xmlns:views="clr-namespace:CalendarAnalyzer.MVVM.Views" xmlns:viewmodels="clr-namespace:CalendarAnalyzer.MVVM.ViewModels" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        Title="{Binding DisplayName}" 
+        Height="800" Width="1200"
+        MinHeight="600" MinWidth="1000"
+        Background="#1e1e1e"
+        WindowStartupLocation="CenterScreen">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Tab Header -->
+        <Border Grid.Row="0" Background="{StaticResource DarkSurface}" BorderBrush="{StaticResource DarkBorder}" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" Margin="16,8">
+                <Button x:Name="DataTabButton" Content="📊 Data Collection" 
+                       Style="{StaticResource ModernButton}" 
+                       Background="{StaticResource DarkPrimary}"/>
+                <Button x:Name="AnalyticsTabButton" Content="📈 Analytics" 
+                       Style="{StaticResource ModernButton}" 
+                       Background="{StaticResource DarkBorder}"/>
+                <Button x:Name="CustomDashboardTabButton" Content="🎛️ Custom Dashboard" 
+                       Style="{StaticResource ModernButton}" 
+                       Background="{StaticResource DarkBorder}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Data Collection Tab Content -->
+        <Grid Grid.Row="1" x:Name="DataTabContent" Visibility="{Binding IsDataTabVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Panel - Controls -->
+            <Border Grid.Column="0" Style="{StaticResource ModernCard}" Margin="8,8,4,8">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <!-- Title -->
+                    <TextBlock Text="📊 Calendar Analyzer" 
+                              Style="{StaticResource ModernLabel}"
+                              FontSize="18" 
+                              FontWeight="Bold"
+                              HorizontalAlignment="Center"
+                              Margin="0,0,0,20"/>
+
+                    <!-- Email Input -->
+                    <TextBlock Text="Email ID *" Style="{StaticResource ModernLabel}"/>
+                    <TextBox x:Name="EmailAddress" 
+                            Style="{StaticResource ModernTextBox}"
+                            ToolTip="Enter the email address to analyze"/>
+
+                    <!-- Date Range -->
+                    <TextBlock Text="Start Date" Style="{StaticResource ModernLabel}" Margin="0,16,0,4"/>
+                    <DatePicker x:Name="StartDate" Style="{StaticResource ModernDatePicker}"/>
+
+                    <TextBlock Text="End Date" Style="{StaticResource ModernLabel}"/>
+                    <DatePicker x:Name="EndDate" Style="{StaticResource ModernDatePicker}"/>
+
+                    <!-- Quick Date Buttons -->
+                    <TextBlock Text="Quick Select:" Style="{StaticResource ModernLabel}" Margin="0,16,0,8"/>
+                    <UniformGrid Columns="2" Margin="0,0,0,8">
+                        <Button x:Name="LastWeek" Content="Last Week" 
+                               Style="{StaticResource ModernButton}"/>
+                        <Button x:Name="LastMonth" Content="Last Month" 
+                               Style="{StaticResource ModernButton}"/>
+                        <Button x:Name="ThisMonth" Content="This Month" 
+                               Style="{StaticResource ModernButton}"/>
+                        <Button x:Name="LastQuarter" Content="Last Quarter" 
+                               Style="{StaticResource ModernButton}"/>
+                    </UniformGrid>
+
+                    <!-- Duration Filter -->
+                    <TextBlock Text="Max Duration (minutes)" Style="{StaticResource ModernLabel}" Margin="0,8,0,4"/>
+                    <TextBox x:Name="MaxDuration" 
+                            Text="1000"
+                            Style="{StaticResource ModernTextBox}"/>
+                    
+                    <!-- Ignore Categories UI (up to5 entries) -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
+                            <TextBlock Text="Ignore Categories" Style="{StaticResource ModernLabel}" Margin="0,8,0,4"/>
+                        
+                            <Button x:Name="AddIgnoreCategory" Width="20" Height="20" Margin="6,0,0,0" Style="{StaticResource ModernButton}" ToolTip="Add another category (up to5)" Padding="0"
+ cal:Message.Attach="AddIgnoreCategory()" IsEnabled="{Binding CanAddIgnoreCategory, Mode=OneWay}">
+                                <TextBlock Text="+" Foreground="White" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Button>
+                            <Button x:Name="RemoveIgnoreCategory" Width="20" Height="20" Margin="6,0,0,0" Style="{StaticResource ModernButton}" ToolTip="Remove last added category" Padding="0"
+ cal:Message.Attach="RemoveIgnoreCategory()" IsEnabled="{Binding CanRemoveIgnoreCategory, Mode=OneWay}">
+                                <TextBlock Text="-" Foreground="White" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Button>
+                        </StackPanel>
+                        <StackPanel x:Name="IgnoreCategoriesPanel" Orientation="Vertical" Margin="0,0,0,8">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                            
+                            <TextBox x:Name="IgnoreCategory1" Width="180" BorderBrush="White" Style="{StaticResource ModernTextBox}" ToolTip="Enter a category to ignore" Text="{Binding IgnoreCategory1, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                               
+                            </StackPanel>
+                        <!-- Additional boxes bound to ViewModel visibility flags -->
+                            <TextBox x:Name="IgnoreCategory2" Width="180" BorderBrush="White" Style="{StaticResource ModernTextBox}" Visibility="{Binding ShowIgnore2, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="3" HorizontalAlignment="Left" Text="{Binding IgnoreCategory2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBox x:Name="IgnoreCategory3" Width="180" BorderBrush="White" Style="{StaticResource ModernTextBox}" Visibility="{Binding ShowIgnore3, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="3" HorizontalAlignment="Left" Text="{Binding IgnoreCategory3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBox x:Name="IgnoreCategory4" Width="180" BorderBrush="White" Style="{StaticResource ModernTextBox}" Visibility="{Binding ShowIgnore4, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="3" HorizontalAlignment="Left" Text="{Binding IgnoreCategory4, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBox x:Name="IgnoreCategory5" Width="180" BorderBrush="White" Style="{StaticResource ModernTextBox}" Visibility="{Binding ShowIgnore5, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="3" HorizontalAlignment="Left" Text="{Binding IgnoreCategory5, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <!-- Action Buttons -->
+                    <Button x:Name="GetData" 
+                           Content="🔄 Load Calendar Data"
+                           Style="{StaticResource ModernButton}"
+                           Margin="0,16,0,8"/>
+                    
+                    <Button x:Name="StopData" 
+                           Content="⏹️ Stop"
+                           Style="{StaticResource ModernButton}"
+                           Margin="0,0,0,8"/>
+
+                    <!-- Progress Bar -->
+                    <ProgressBar IsIndeterminate="{Binding IsLoading}" 
+                               Height="4"
+                               Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}"
+                               Foreground="{StaticResource DarkPrimary}"
+                               Background="{StaticResource DarkBorder}"
+                               Margin="0,0,0,8"/>
+
+                    <!-- Status -->
+                    <TextBlock Text="{Binding StatusMessage}" 
+                              Style="{StaticResource ModernLabel}"
+                              FontSize="12"
+                              Foreground="{StaticResource DarkSecondaryText}"
+                              TextWrapping="Wrap"
+                              HorizontalAlignment="Center"
+                              TextAlignment="Center"
+                              Margin="0,0,0,8"/>
+
+                    <TextBlock Text="{Binding RecordCount}" 
+                              Style="{StaticResource ModernLabel}"
+                              FontSize="12"
+                              Foreground="{StaticResource DarkSuccess}"
+                              HorizontalAlignment="Center"
+                              TextAlignment="Center"/>
+
+
+
+                    <!-- Export Section -->
+                    <Border Style="{StaticResource ModernCard}" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock Text="📤 Export Data" 
+                                      Style="{StaticResource ModernLabel}"
+                                      FontWeight="Bold"
+                                      Margin="0,0,0,8"/>
+                            
+                            <Button x:Name="ExportExcel" 
+                                   Content="💾 Export Excel"
+                                   Style="{StaticResource ModernButton}"
+                                   Background="{StaticResource DarkSuccess}"
+                                   Margin="0,0,0,4"/>
+                            <Button x:Name="ExportCsv" 
+                                   Content="💾 Export CSV"
+                                   Style="{StaticResource ModernButton}"
+                                   Background="{StaticResource DarkSuccess}"
+                                   Margin="0,0,0,4"/>
+                            <Button x:Name="ExportJson" 
+                                   Content="💾 Export JSON"
+                                   Style="{StaticResource ModernButton}"
+                                   Background="{StaticResource DarkSuccess}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+            <!-- Right Panel - Data Grid -->
+            <Border Grid.Column="1" Style="{StaticResource ModernCard}" Margin="4,8,8,8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <TextBlock Grid.Row="0" 
+                          Text="📋 Calendar Data Preview"
+                          Style="{StaticResource ModernLabel}"
+                          FontSize="18"
+                          FontWeight="Bold"
+                          Margin="0,0,0,16"/>
+
+                <!-- Data Grid -->
+                <DataGrid x:Name="CalendarItems" 
+                         Grid.Row="1"
+                         Style="{StaticResource ModernDataGrid}"
+                         ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}"
+                         RowHeaderStyle="{StaticResource ModernDataGridRowHeader}"
+                         HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                         HorizontalScrollBarVisibility="Auto"
+                         ColumnWidth="Auto"
+                         CanUserResizeColumns="True" 
+                         EnableColumnVirtualization="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Date" Binding="{Binding Date}" Width="100"/>
+                        <DataGridTextColumn Header="Start" Binding="{Binding StartTime}" Width="80"/>
+                        <DataGridTextColumn Header="End" Binding="{Binding EndTime}" Width="80"/>
+                        <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="200"/>
+                        <DataGridTextColumn Header="Duration" Binding="{Binding Duration}" Width="80"/>
+                        <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="100"/>
+                        <DataGridTextColumn Header="Organizer" Binding="{Binding Organizer}" Width="120"/>
+                        <DataGridTextColumn Header="Location" Binding="{Binding LocationDetails}" Width="120"/>
+                        <DataGridTextColumn Header="Attendees" Binding="{Binding Attendees}" Width="150"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding MeetingStatus}" Width="120"/>
+                            <DataGridTextColumn Header="Cancelled" Binding="{Binding CancelledCount}" Width="80"/>
+                            <DataGridTextColumn Header="Moved" Binding="{Binding MovedCount}" Width="70"/>
+                        <DataGridTextColumn Header="Created" Binding="{Binding CreationTime}" Width="120"/>
+                        <DataGridTextColumn Header="Modified" Binding="{Binding LastModificationTime}" Width="120"/>
+                        <DataGridTextColumn Header="Recurring" Binding="{Binding RecurrenceState}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Analytics Tab Content -->
+        <Grid Grid.Row="1" x:Name="AnalyticsTabContent" Visibility="{Binding IsAnalyticsTabVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <!-- Host the Analytics UserControl -->
+            <views:AnalyticsView cal:View.Model="{Binding AnalyticsViewModel}" />
+        </Grid>
+
+        <!-- Custom Dashboard Tab Content -->
+        <Grid Grid.Row="1" x:Name="CustomDashboardTabContent" Visibility="{Binding IsCustomDashboardTabVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <!-- Host the Custom Dashboard UserControl -->
+            <views:CustomDashboardView cal:View.Model="{Binding CustomDashboardViewModel}" />
+        </Grid>
+    </Grid>
+</Window>

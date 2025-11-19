@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="PublishConfigData" serverName="\\ant\dept-eu\lux5\Localization_BI\Applications\CalendarApp" remoteFilesAllowedToDisappearOnAutoupload="false">
+    <serverData>
+      <paths name="\\ant\dept-eu\lux5\Localization_BI\Applications\CalendarApp">
+        <serverdata>
+          <mappings>
+            <mapping local="$PROJECT_DIR$" web="/" />
+          </mappings>
+        </serverdata>
+      </paths>
+    </serverData>
+  </component>
+</project>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebServers">
+    <option name="servers">
+      <webServer id="91e67cda-96eb-4771-811c-1a533ee66bc4" name="\\ant\dept-eu\lux5\Localization_BI\Applications\CalendarApp" url="">
+        <fileTransfer mountedRoot="\\ant\dept-eu\lux5\Localization_BI\Applications\CalendarApp" accessType="MOUNT" port="0" />
+      </webServer>
+    </option>
+  </component>
+</project>

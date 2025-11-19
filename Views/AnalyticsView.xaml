@@ -1,0 +1,343 @@
+﻿<UserControl x:Class="CalendarAnalyzer.MVVM.Views.AnalyticsView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+ xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+ mc:Ignorable="d" 
+ d:DesignHeight="1200" d:DesignWidth="1000">
+ <Grid>
+ <ScrollViewer VerticalScrollBarVisibility="Auto">
+ <StackPanel Margin="16">
+ <!-- Analytics Header -->
+ <TextBlock Text="📈 Calendar Analytics Dashboard" 
+ Style="{StaticResource ModernLabel}"
+ FontSize="24" 
+ FontWeight="Bold"
+ HorizontalAlignment="Center"
+ Margin="0,0,0,16"/>
+
+ <!-- Data Source Selection -->
+ <Border Style="{StaticResource ModernCard}" Margin="0,0,0,24">
+ <StackPanel>
+ <TextBlock Text="📁 Data Source" 
+ Style="{StaticResource ModernLabel}"
+ FontSize="16"
+ FontWeight="Bold"
+ Margin="0,0,0,12"/>
+ 
+ <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+ <RadioButton Content="📊 Outlook Data" IsChecked="True" Foreground="{StaticResource DarkText}" Margin="0,0,24,0"/>
+ <RadioButton Content="📁 Uploaded File" Foreground="{StaticResource DarkText}"/>
+ </StackPanel>
+
+ <TextBlock x:Name="DataSourceInfoText" 
+ Text="Currently showing Outlook calendar data"
+ Style="{StaticResource ModernLabel}"
+ FontSize="12"
+ Foreground="{StaticResource DarkSuccess}"
+ HorizontalAlignment="Center"
+ Margin="0,12,0,0"/>
+ </StackPanel>
+ </Border>
+
+ <!-- Metrics Cards Row -->
+ <UniformGrid Columns="4" Margin="0,0,0,24">
+ <!-- Total Meetings Card -->
+ <Border Style="{StaticResource ModernCard}">
+ <StackPanel>
+ <TextBlock Text="📅 Total Meetings" Style="{StaticResource ModernLabel}" FontSize="14" Foreground="{StaticResource DarkSecondaryText}" HorizontalAlignment="Center"/>
+ <TextBlock Text="{Binding TotalMeetings}" x:Name="TotalMeetingsText" FontSize="32" FontWeight="Bold" Foreground="{StaticResource DarkPrimary}" HorizontalAlignment="Center"/>
+ </StackPanel>
+ </Border>
+
+ <!-- Total Hours Card -->
+ <Border Style="{StaticResource ModernCard}">
+ <StackPanel>
+ <TextBlock Text="⏱️ Total Hours" Style="{StaticResource ModernLabel}" FontSize="14" Foreground="{StaticResource DarkSecondaryText}" HorizontalAlignment="Center"/>
+ <TextBlock Text="{Binding TotalHours}" x:Name="TotalHoursText" FontSize="32" FontWeight="Bold" Foreground="{StaticResource DarkSuccess}" HorizontalAlignment="Center"/>
+ </StackPanel>
+ </Border>
+
+ <!-- Average Duration Card -->
+ <Border Style="{StaticResource ModernCard}">
+ <StackPanel>
+ <TextBlock Text="📊 Avg Duration" Style="{StaticResource ModernLabel}" FontSize="14" Foreground="{StaticResource DarkSecondaryText}" HorizontalAlignment="Center"/>
+ <TextBlock Text="{Binding AvgDuration}" x:Name="AvgDurationText" FontSize="32" FontWeight="Bold" Foreground="{StaticResource DarkWarning}" HorizontalAlignment="Center"/>
+ </StackPanel>
+ </Border>
+
+ <!-- Busiest Day Card -->
+ <Border Style="{StaticResource ModernCard}">
+ <StackPanel>
+ <TextBlock Text="🔥 Busiest Day" Style="{StaticResource ModernLabel}" FontSize="14" Foreground="{StaticResource DarkSecondaryText}" HorizontalAlignment="Center"/>
+ <TextBlock Text="{Binding BusiestDay}" x:Name="BusiestDayText" FontSize="24" FontWeight="Bold" Foreground="{StaticResource DarkError}" HorizontalAlignment="Center"/>
+ </StackPanel>
+ </Border>
+ </UniformGrid>
+
+ <!-- Charts Row -->
+ <Grid>
+ <Grid.ColumnDefinitions>
+ <ColumnDefinition Width="*"/>
+ <ColumnDefinition Width="*"/>
+ </Grid.ColumnDefinitions>
+
+ <!-- Meetings by Day Chart -->
+ <Border Grid.Column="0" Style="{StaticResource ModernCard}" Margin="0,0,8,0">
+ <StackPanel>
+ <TextBlock Text="📊 Meetings by Day of Week" Style="{StaticResource ModernLabel}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+ <Border Height="300" Background="{StaticResource DarkBackground}" CornerRadius="4">
+ <Canvas x:Name="MeetingsByDay" />
+ </Border>
+ </StackPanel>
+ </Border>
+
+ <!-- Meeting Duration Distribution -->
+ <Border Grid.Column="1" Style="{StaticResource ModernCard}" Margin="8,0,0,0">
+ <StackPanel>
+ <TextBlock Text="⏱️ Duration Distribution" Style="{StaticResource ModernLabel}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+ <Border Height="300" Background="{StaticResource DarkBackground}" CornerRadius="4">
+ <Canvas x:Name="DurationDistribution" />
+ </Border>
+ </StackPanel>
+ </Border>
+ </Grid>
+
+ <!-- Category Analysis -->
+ <Border Style="{StaticResource ModernCard}" Margin="0,16,0,0">
+ <StackPanel>
+ <TextBlock Text="🏷️ Top Categories" Style="{StaticResource ModernLabel}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+ <DataGrid x:Name="CategoryAnalysisGrid" Style="{StaticResource ModernDataGrid}" ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}" CellStyle="{StaticResource ModernDataGridCell}" Height="200" ItemsSource="{Binding CategoryAnalysis}">
+ <DataGrid.Columns>
+ <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="*"/>
+ <DataGridTextColumn Header="Count" Binding="{Binding Count}" Width="100"/>
+ <DataGridTextColumn Header="Total Hours" Binding="{Binding TotalHours}" Width="120"/>
+ <DataGridTextColumn Header="Avg Duration" Binding="{Binding AvgDuration}" Width="120"/>
+ </DataGrid.Columns>
+ </DataGrid>
+ </StackPanel>
+ </Border>
+
+ <!-- Time Analysis -->
+ <Border Style="{StaticResource ModernCard}" Margin="0,16,0,0">
+ <StackPanel>
+ <TextBlock Text="🕐 Peak Meeting Times" Style="{StaticResource ModernLabel}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+ <Border Height="200" Background="{StaticResource DarkBackground}" CornerRadius="4">
+ <Canvas x:Name="TimeAnalysisChart" />
+ </Border>
+ </StackPanel>
+ </Border>
+
+ <!-- New Analytics Charts Row -->
+ <Grid Margin="0,16,0,0">
+ <Grid.ColumnDefinitions>
+ <ColumnDefinition Width="*"/>
+ <ColumnDefinition Width="*"/>
+ </Grid.ColumnDefinitions>
+
+ <!-- Meetings per Category Chart -->
+ <Border Grid.Column="0" Style="{StaticResource ModernCard}" Margin="0,0,8,0">
+ <StackPanel>
+ <TextBlock Text="📊 Number of Meetings per Category" Style="{StaticResource ModernLabel}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+ <Border Height="300" Background="{StaticResource DarkBackground}" CornerRadius="4">
+ <Canvas x:Name="MeetingsPerCategoryChart" />
+ </Border>
+ </StackPanel>
+ </Border>
+
+ <!-- Hours per Category Chart -->
+ <Border Grid.Column="1" Style="{StaticResource ModernCard}" Margin="8,0,0,0">
+ <StackPanel>
+ <TextBlock Text="⏱️ Hours of Meetings per Category" Style="{StaticResource ModernLabel}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+ <Border Height="300" Background="{StaticResource DarkBackground}" CornerRadius="4">
+ <Canvas x:Name="HoursPerCategoryChart" />
+ </Border>
+ </StackPanel>
+ </Border>
+ </Grid>
+
+ <!-- Organizer Analysis -->
+ <Grid Margin="0,16,0,0">
+ <Grid.ColumnDefinitions>
+ <ColumnDefinition Width="*"/>
+ <ColumnDefinition Width="*"/>
+ </Grid.ColumnDefinitions>
+
+ <!-- Top Organizers by Meeting Count -->
+ <Border Grid.Column="0" Style="{StaticResource ModernCard}" Margin="0,0,8,0">
+ <StackPanel>
+ <TextBlock Text="👤 Top5 Organizers by Meeting Count" Style="{StaticResource ModernLabel}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+ <DataGrid x:Name="TopOrganizersByCountGrid" Style="{StaticResource ModernDataGrid}" ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}" CellStyle="{StaticResource ModernDataGridCell}" Height="200" ItemsSource="{Binding TopOrganizersByCount}">
+ <DataGrid.Columns>
+ <DataGridTextColumn Header="Organizer" Binding="{Binding Category}" Width="*"/>
+ <DataGridTextColumn Header="Count" Binding="{Binding Count}" Width="80"/>
+ <DataGridTextColumn Header="Hours" Binding="{Binding TotalHours, StringFormat=F1}" Width="80"/>
+ </DataGrid.Columns>
+ </DataGrid>
+ </StackPanel>
+ </Border>
+
+ <!-- Top Organizers by Total Hours -->
+ <Border Grid.Column="1" Style="{StaticResource ModernCard}" Margin="8,0,0,0">
+ <StackPanel>
+ <TextBlock Text="⏱️ Top5 Organizers by Total Hours" Style="{StaticResource ModernLabel}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+ <DataGrid x:Name="TopOrganizersByHoursGrid" Style="{StaticResource ModernDataGrid}" ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}" CellStyle="{StaticResource ModernDataGridCell}" Height="200" ItemsSource="{Binding TopOrganizersByHours}">
+ <DataGrid.Columns>
+ <DataGridTextColumn Header="Organizer" Binding="{Binding Category}" Width="*"/>
+ <DataGridTextColumn Header="Count" Binding="{Binding Count}" Width="80"/>
+ <DataGridTextColumn Header="Hours" Binding="{Binding TotalHours, StringFormat=F1}" Width="80"/>
+ </DataGrid.Columns>
+ </DataGrid>
+ </StackPanel>
+ </Border>
+ </Grid>
+
+ <!-- Meeting Title Analysis -->
+ <Grid Margin="0,16,0,0">
+ <Grid.ColumnDefinitions>
+ <ColumnDefinition Width="*"/>
+ <ColumnDefinition Width="*"/>
+ </Grid.ColumnDefinitions>
+
+ <!-- Most Frequent Meeting Titles -->
+ <Border Grid.Column="0" Style="{StaticResource ModernCard}" Margin="0,0,8,0">
+ <StackPanel>
+ <TextBlock Text="📋 Top10 Most Frequent Meeting Titles" Style="{StaticResource ModernLabel}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+ <DataGrid x:Name="FrequentTitlesGrid" Style="{StaticResource ModernDataGrid}" ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}" CellStyle="{StaticResource ModernDataGridCell}" Height="200" ItemsSource="{Binding FrequentTitles}">
+ <DataGrid.Columns>
+ <DataGridTextColumn Header="Title" Binding="{Binding Category}" Width="*"/>
+ <DataGridTextColumn Header="Count" Binding="{Binding Count}" Width="80"/>
+ <DataGridTextColumn Header="Hours" Binding="{Binding TotalHours, StringFormat=F1}" Width="80"/>
+ </DataGrid.Columns>
+ </DataGrid>
+ </StackPanel>
+ </Border>
+
+ <!-- Longest Meeting Titles by Duration -->
+ <Border Grid.Column="1" Style="{StaticResource ModernCard}" Margin="8,0,0,0">
+ <StackPanel>
+ <TextBlock Text="🕐 Top10 Meeting Titles by Total Hours" Style="{StaticResource ModernLabel}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+ <DataGrid x:Name="LongestTitlesGrid" Style="{StaticResource ModernDataGrid}" ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}" CellStyle="{StaticResource ModernDataGridCell}" Height="200" ItemsSource="{Binding LongestTitles}">
+ <DataGrid.Columns>
+ <DataGridTextColumn Header="Title" Binding="{Binding Category}" Width="*"/>
+ <DataGridTextColumn Header="Count" Binding="{Binding Count}" Width="80"/>
+ <DataGridTextColumn Header="Hours" Binding="{Binding TotalHours, StringFormat=F1}" Width="80"/>
+ </DataGrid.Columns>
+ </DataGrid>
+ </StackPanel>
+ </Border>
+ </Grid>
+
+ <!-- Cancelled Meetings Analysis -->
+ <Grid Margin="0,16,0,0">
+ <Grid.ColumnDefinitions>
+ <ColumnDefinition Width="*"/>
+ <ColumnDefinition Width="*"/>
+ </Grid.ColumnDefinitions>
+
+ <!-- Top Cancelled by Organizer -->
+ <Border Grid.Column="0" Style="{StaticResource ModernCard}" Margin="0,0,8,0">
+ <StackPanel>
+ <TextBlock Text="❌ Top5 Most Cancelled by Organizer" Style="{StaticResource ModernLabel}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+ <DataGrid x:Name="CancelledByOrganizerGrid" Style="{StaticResource ModernDataGrid}" ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}" CellStyle="{StaticResource ModernDataGridCell}" Height="200" ItemsSource="{Binding CancelledByOrganizer}">
+ <DataGrid.Columns>
+ <DataGridTextColumn Header="Organizer" Binding="{Binding Category}" Width="*"/>
+ <DataGridTextColumn Header="Count" Binding="{Binding Count}" Width="80"/>
+ <DataGridTextColumn Header="Hours" Binding="{Binding TotalHours, StringFormat=F1}" Width="80"/>
+ </DataGrid.Columns>
+ </DataGrid>
+ </StackPanel>
+ </Border>
+
+ <!-- Top Cancelled by Title -->
+ <Border Grid.Column="1" Style="{StaticResource ModernCard}" Margin="8,0,0,0">
+ <StackPanel>
+ <TextBlock Text="❌ Top10 Most Cancelled by Title" Style="{StaticResource ModernLabel}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+ <DataGrid x:Name="CancelledByTitleGrid" Style="{StaticResource ModernDataGrid}" ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}" CellStyle="{StaticResource ModernDataGridCell}" Height="200" ItemsSource="{Binding CancelledByTitle}">
+ <DataGrid.Columns>
+ <DataGridTextColumn Header="Title" Binding="{Binding Category}" Width="*"/>
+ <DataGridTextColumn Header="Count" Binding="{Binding Count}" Width="80"/>
+ <DataGridTextColumn Header="Hours" Binding="{Binding TotalHours, StringFormat=F1}" Width="80"/>
+ </DataGrid.Columns>
+ </DataGrid>
+ </StackPanel>
+ </Border>
+ </Grid>
+
+ <!-- Moved Meetings Analysis -->
+ <Grid Margin="0,16,0,0">
+ <Grid.ColumnDefinitions>
+ <ColumnDefinition Width="*"/>
+ <ColumnDefinition Width="*"/>
+ </Grid.ColumnDefinitions>
+
+ <!-- Top Moved by Organizer -->
+ <Border Grid.Column="0" Style="{StaticResource ModernCard}" Margin="0,0,8,0">
+ <StackPanel>
+ <TextBlock Text="🔄 Top5 Most Moved by Organizer" Style="{StaticResource ModernLabel}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+ <DataGrid x:Name="MovedByOrganizerGrid" Style="{StaticResource ModernDataGrid}" ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}" CellStyle="{StaticResource ModernDataGridCell}" Height="200" ItemsSource="{Binding MovedByOrganizer}">
+ <DataGrid.Columns>
+ <DataGridTextColumn Header="Organizer" Binding="{Binding Category}" Width="*"/>
+ <DataGridTextColumn Header="Count" Binding="{Binding Count}" Width="80"/>
+ <DataGridTextColumn Header="Hours" Binding="{Binding TotalHours, StringFormat=F1}" Width="80"/>
+ </DataGrid.Columns>
+ </DataGrid>
+ </StackPanel>
+ </Border>
+
+ <!-- Top Moved by Title -->
+ <Border Grid.Column="1" Style="{StaticResource ModernCard}" Margin="8,0,0,0">
+ <StackPanel>
+ <TextBlock Text="🔄 Top10 Most Moved by Title" Style="{StaticResource ModernLabel}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+ <DataGrid x:Name="MovedByTitleGrid" Style="{StaticResource ModernDataGrid}" ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}" CellStyle="{StaticResource ModernDataGridCell}" Height="200" ItemsSource="{Binding MovedByTitle}">
+ <DataGrid.Columns>
+ <DataGridTextColumn Header="Title" Binding="{Binding Category}" Width="*"/>
+ <DataGridTextColumn Header="Count" Binding="{Binding Count}" Width="80"/>
+ <DataGridTextColumn Header="Hours" Binding="{Binding TotalHours, StringFormat=F1}" Width="80"/>
+ </DataGrid.Columns>
+ </DataGrid>
+ </StackPanel>
+ </Border>
+ </Grid>
+
+ <!-- Series Analysis -->
+ <Border Style="{StaticResource ModernCard}" Margin="0,16,0,0">
+ <StackPanel>
+ <TextBlock Text="🔄 All Meeting Series Analysis" Style="{StaticResource ModernLabel}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+ <DataGrid x:Name="SeriesAnalysisGrid" Style="{StaticResource ModernDataGrid}" ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}" CellStyle="{StaticResource ModernDataGridCell}" Height="300" ItemsSource="{Binding SeriesAnalysis}">
+ <DataGrid.Columns>
+ <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="120"/>
+ <DataGridTextColumn Header="Frequency" Binding="{Binding Frequency}" Width="100"/>
+ <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*"/>
+ <DataGridTextColumn Header="Duration" Binding="{Binding Duration}" Width="80"/>
+ <DataGridTextColumn Header="Moved" Binding="{Binding MovedCount}" Width="70"/>
+ <DataGridTextColumn Header="Cancelled" Binding="{Binding CancelledCount}" Width="80"/>
+ <DataGridTextColumn Header="Occurrences" Binding="{Binding TotalOccurrences}" Width="90"/>
+ <DataGridTextColumn Header="Total Hours" Binding="{Binding TotalHours, StringFormat=F1}" Width="90"/>
+ </DataGrid.Columns>
+ </DataGrid>
+ </StackPanel>
+ </Border>
+
+ <!--1:1 Meetings Analysis -->
+ <Border Style="{StaticResource ModernCard}" Margin="0,16,0,0">
+ <StackPanel>
+ <TextBlock Text="👥1:1 Meetings Analysis" Style="{StaticResource ModernLabel}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+ <DataGrid x:Name="OneOnOneGrid" Style="{StaticResource ModernDataGrid}" ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}" CellStyle="{StaticResource ModernDataGridCell}" Height="300" ItemsSource="{Binding OneOnOneMeetings}">
+ <DataGrid.Columns>
+ <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*"/>
+ <DataGridTextColumn Header="Date" Binding="{Binding Date}" Width="100"/>
+ <DataGridTextColumn Header="Start" Binding="{Binding StartTime}" Width="80"/>
+ <DataGridTextColumn Header="Duration" Binding="{Binding Duration}" Width="80"/>
+ <DataGridTextColumn Header="Organizer" Binding="{Binding Organizer}" Width="150"/>
+ <DataGridTextColumn Header="Attendees" Binding="{Binding TotalAttendeeCount}" Width="80"/>
+ <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="120"/>
+ <DataGridTextColumn Header="Location" Binding="{Binding LocationDetails}" Width="150"/>
+ </DataGrid.Columns>
+ </DataGrid>
+ </StackPanel>
+ </Border>
+ </StackPanel>
+ </ScrollViewer>
+ </Grid>
+</UserControl>
